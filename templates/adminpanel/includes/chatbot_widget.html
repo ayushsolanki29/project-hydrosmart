@@ -1,0 +1,48 @@
+{% if chatbot_enabled %}
+<div id="hs-chatbot" class="hs-chatbot" aria-live="polite">
+    <button type="button" class="hs-chatbot__toggle" id="hsChatToggle" aria-label="Open HydroSmart assistant" aria-expanded="false">
+        <i class="fas fa-droplet"></i>
+        <span class="hs-chatbot__pulse"></span>
+    </button>
+
+    <div class="hs-chatbot__panel" id="hsChatPanel" hidden>
+        <header class="hs-chatbot__header">
+            <div class="hs-chatbot__avatar"><i class="fas fa-robot"></i></div>
+            <div class="hs-chatbot__title-wrap">
+                <strong>HydroSmart AI</strong>
+                <span>Powered by Gemini 2.5</span>
+            </div>
+            <button type="button" class="hs-chatbot__close" id="hsChatClose" aria-label="Close chat">&times;</button>
+        </header>
+
+        <div class="hs-chatbot__toolbar">
+            <label for="hsChatModel" class="visually-hidden">Model</label>
+            <select id="hsChatModel" class="hs-chatbot__model">
+                {% for m in chatbot_models %}
+                <option value="{{ m.id }}" {% if m.id == chatbot_default_model %}selected{% endif %}>{{ m.label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="hs-chatbot__messages" id="hsChatMessages">
+            <div class="hs-chatbot__msg hs-chatbot__msg--bot">
+                <p>Hi! I'm your HydroSmart assistant. Ask me about orders, bottle plans, delivery, or your account.</p>
+            </div>
+        </div>
+
+        <form class="hs-chatbot__form" id="hsChatForm">
+            <textarea id="hsChatInput" rows="1" placeholder="Ask about water delivery..." maxlength="4000" required></textarea>
+            <button type="submit" id="hsChatSend" aria-label="Send message">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    window.HYDROSMART_CHAT = {
+        apiUrl: "{% url 'chatbot_api' %}",
+        defaultModel: "{{ chatbot_default_model|escapejs }}"
+    };
+</script>
+{% endif %}

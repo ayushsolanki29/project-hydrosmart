@@ -1,0 +1,56 @@
+{% extends 'adminpanel/public_base.html' %}
+
+{% block title %}Order Water | HydroSmart{% endblock %}
+
+{% block content %}
+<div class="page-banner">
+    <img src="https://images.unsplash.com/photo-1584824486509-112e4181ff6b?auto=format&fit=crop&w=1600&q=80" alt="Order water">
+    <div class="overlay">
+        <h1>How To Order</h1>
+        <p>Simple steps to get pure water delivered to your home or office.</p>
+    </div>
+</div>
+
+<section class="section reveal">
+    <div class="section-inner">
+        <div class="steps-grid" style="margin-bottom:48px;">
+            <div class="step-card">
+                <img src="https://images.unsplash.com/photo-1584824486509-112e4181ff6b?auto=format&fit=crop&w=400&q=80" alt="Register">
+                <h3>1. Create Account</h3>
+                <p>Register with your address details so we can deliver to the right location.</p>
+                <a href="{% url 'user_register' %}" class="btn btn-primary" style="margin-top:12px;">Register</a>
+            </div>
+            <div class="step-card">
+                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=400&q=80" alt="Choose plan">
+                <h3>2. Choose a Plan</h3>
+                <p>Pick the bottle size and pricing that matches your daily usage.</p>
+                <a href="{% url 'products' %}" class="btn btn-primary" style="margin-top:12px;">Browse Products</a>
+            </div>
+            <div class="step-card">
+                <img src="https://images.unsplash.com/photo-1616400619175-5beda3a17896?auto=format&fit=crop&w=400&q=80" alt="Track delivery">
+                <h3>3. Track Delivery</h3>
+                <p>Pay securely and monitor your order from your customer dashboard.</p>
+                <a href="{% url 'customer_dashboard' %}" class="btn btn-ghost" style="margin-top:12px;">My Dashboard</a>
+            </div>
+        </div>
+
+        <span class="tag">Available Plans</span>
+        <h2 class="section-title">Start Your Order</h2>
+        <div class="plan-grid">
+            {% for bottle in bottle_prices %}
+            <a href="{% url 'product_details' bottle.id %}" class="plan-card">
+                {% if bottle.image %}
+                <img src="{{ bottle.image.url }}" alt="{{ bottle.bottle_size }}L" class="plan-image">
+                {% else %}
+                <div class="plan-image" style="display:flex;align-items:center;justify-content:center;font-size:3rem;">💧</div>
+                {% endif %}
+                <p class="plan-title">{{ bottle.bottle_size }}L Bottle</p>
+                <p class="plan-price">Rs. {{ bottle.price }}</p>
+            </a>
+            {% empty %}
+            <p style="color:var(--text-soft);">No plans available yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

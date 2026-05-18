@@ -1,0 +1,58 @@
+{% extends 'adminpanel/base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Customer Usage Report</h2>
+    </div>
+
+    <!-- Search -->
+    <div class="filter-form">
+        <form method="get" class="row g-3">
+            <div class="col-md-6">
+                <input type="text" name="search" class="form-control" placeholder="Search by customer name" value="{{ request.GET.search }}">
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">Search</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="table-responsive mt-4">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Customer Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Total Deliveries</th>
+                    <th>Total Spent</th>
+                    <th>Avg per Delivery</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for customer in customers %}
+                <tr>
+                    <td>{{ customer.user.get_full_name }}</td>
+                    <td>{{ customer.user.email }}</td>
+                    <td>{{ customer.user.phone|default:"-" }}</td>
+                    <td>{{ customer.total_deliveries }}</td>
+                    <td>₹{{ customer.total_spent|default:0|floatformat:2 }}</td>
+                    <td>
+                        {% if customer.total_deliveries > 0 %}
+                        ₹{% widthratio customer.total_spent customer.total_deliveries 1|floatformat:2 %}
+                        {% else %}
+                        ₹0
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center py-4">No customer data available</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

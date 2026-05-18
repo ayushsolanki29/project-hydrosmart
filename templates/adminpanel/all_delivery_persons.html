@@ -1,0 +1,115 @@
+{% extends 'adminpanel/base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Delivery Person Management</h2>
+        <a href="{% url 'admin_panel:add_delivery_person' %}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add Delivery Person
+        </a>
+    </div>
+
+    <!-- Filter Form -->
+    <div class="filter-form">
+        <form method="get" class="row g-3">
+            <div class="col-md-6">
+                <input type="text" name="search" class="form-control" placeholder="Search by name or vehicle number" value="{{ request.GET.search }}">
+            </div>
+            <div class="col-md-4">
+                <select name="agency" class="form-select">
+                    <option value="">All Agencies</option>
+                    {% for agency in agencies %}
+                    <option value="{{ agency.id }}" {% if request.GET.agency == agency.id|stringformat:"s" %}selected{% endif %}>
+                        {{ agency.agency_name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">Search</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Agency</th>
+                    <th>Vehicle Number</th>
+                    <th>Vehicle Type</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for person in page_obj %}
+                <tr>
+                    <td>{{ person.user.get_full_name }}</td>
+                    <td>{{ person.user.email }}</td>
+                    <td>{{ person.phone }}</td>
+                    <td>{{ person.agency.agency_name|default:"-" }}</td>
+                    <td>{{ person.vehicle_number }}</td>
+                    <td>{{ person.get_vehicle_type_display }}</td>
+                    <td>
+                        <span class="badge {% if person.is_available %}bg-success{% else %}bg-secondary{% endif %}">
+                            {{ person.is_available|yesno:"Available,Busy" }}
+                        </span>
+                    </td>
+                    <td>
+                        <a href="{% url 'admin_panel:edit_delivery_person' person.id %}" class="btn btn-sm btn-warning">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a href="{% url 'admin_panel:delete_delivery_person' person.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="text-center py-4">No delivery persons found</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    {% if page_obj.has_other_pages %}
+    <nav aria-label="Page navigation" class="mt-4">
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}{% if request.GET.agency %}&agency={{ request.GET.agency }}{% endif %}">
+                    Previous
+                </a>
+            </li>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+                {% if page_obj.number == num %}
+                <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ num }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}{% if request.GET.agency %}&agency={{ request.GET.agency }}{% endif %}">
+                        {{ num }}
+                    </a>
+                </li>
+                {% endif %}
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}{% if request.GET.agency %}&agency={{ request.GET.agency }}{% endif %}">
+                    Next
+                </a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}

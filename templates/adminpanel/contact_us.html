@@ -1,0 +1,54 @@
+{% extends 'adminpanel/public_base.html' %}
+
+{% block title %}Contact Us | HydroSmart{% endblock %}
+
+{% block content %}
+<div class="page-banner">
+    <img src="https://images.unsplash.com/photo-1516387938699-a93567ec168e?auto=format&fit=crop&w=1600&q=80" alt="Contact">
+    <div class="overlay">
+        <h1>Get In Touch</h1>
+        <p>We're here for orders, partnerships, and support — reach out anytime.</p>
+    </div>
+</div>
+
+<section class="section reveal">
+    <div class="section-inner two-col">
+        <div>
+            <h2 class="section-title">Contact Information</h2>
+            <p class="section-sub">Our team typically responds within 24 hours on business days.</p>
+            <img src="https://images.unsplash.com/photo-1516387938699-a93567ec168e?auto=format&fit=crop&w=600&q=80" alt="Support" style="width:100%;height:220px;object-fit:cover;border-radius:16px;margin-bottom:24px;box-shadow:var(--shadow);">
+            <div class="card-panel" style="margin-bottom:16px;padding:20px;">
+                <h3 style="margin:0 0 6px;font-family:'Sora',sans-serif;"><i class="fas fa-location-dot"></i> Head Office</h3>
+                <p style="margin:0;color:var(--text-soft);">123 Water Avenue, Hydro City, IN 400001</p>
+            </div>
+            <div class="card-panel" style="margin-bottom:16px;padding:20px;">
+                <h3 style="margin:0 0 6px;font-family:'Sora',sans-serif;"><i class="fas fa-phone"></i> Phone</h3>
+                <p style="margin:0;color:var(--text-soft);">+1 (800) 123-4567</p>
+            </div>
+            <div class="card-panel" style="padding:20px;">
+                <h3 style="margin:0 0 6px;font-family:'Sora',sans-serif;"><i class="fas fa-envelope"></i> Email</h3>
+                <p style="margin:0;color:var(--text-soft);">support@hydrosmart.com</p>
+            </div>
+        </div>
+        <div class="card-panel">
+            <h2 style="font-family:'Sora',sans-serif;margin-top:0;">Send a Message</h2>
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" name="name" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="john@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea name="message" rows="5" placeholder="How can we help you?" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

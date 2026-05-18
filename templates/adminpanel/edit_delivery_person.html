@@ -1,0 +1,77 @@
+{% extends 'adminpanel/base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">Edit Delivery Person: {{ delivery_person.user.get_full_name }}</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">First Name</label>
+                                <input type="text" name="first_name" class="form-control" value="{{ delivery_person.user.first_name }}">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" name="last_name" class="form-control" value="{{ delivery_person.user.last_name }}">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Email *</label>
+                                <input type="email" name="email" class="form-control" value="{{ delivery_person.user.email }}" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Phone *</label>
+                                <input type="text" name="phone" class="form-control" value="{{ delivery_person.phone }}" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Agency *</label>
+                                <select name="agency" class="form-select" required>
+                                    <option value="">Select Agency</option>
+                                    {% for agency in agencies %}
+                                    <option value="{{ agency.id }}" {% if delivery_person.agency.id == agency.id %}selected{% endif %}>
+                                        {{ agency.agency_name }}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Vehicle Number *</label>
+                                <input type="text" name="vehicle_number" class="form-control" value="{{ delivery_person.vehicle_number }}" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Vehicle Type *</label>
+                                <select name="vehicle_type" class="form-select" required>
+                                    <option value="bike" {% if delivery_person.vehicle_type == 'bike' %}selected{% endif %}>Bike</option>
+                                    <option value="car" {% if delivery_person.vehicle_type == 'car' %}selected{% endif %}>Car</option>
+                                    <option value="van" {% if delivery_person.vehicle_type == 'van' %}selected{% endif %}>Van</option>
+                                    <option value="truck" {% if delivery_person.vehicle_type == 'truck' %}selected{% endif %}>Truck</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Status</label>
+                                <div class="form-check">
+                                    <input type="checkbox" name="is_available" class="form-check-input" {% if delivery_person.is_available %}checked{% endif %}>
+                                    <label class="form-check-label">Available for delivery</label>
+                                </div>
+                            </div>
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label">Address</label>
+                                <textarea name="address" class="form-control" rows="2">{{ delivery_person.address }}</textarea>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <button type="submit" class="btn btn-primary">Update Delivery Person</button>
+                            <a href="{% url 'admin_panel:all_delivery_persons' %}" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

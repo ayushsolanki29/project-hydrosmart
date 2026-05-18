@@ -1,0 +1,138 @@
+{% extends 'adminpanel/base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">Add New User</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Username *</label>
+                                <input type="text" name="username" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Email *</label>
+                                <input type="email" name="email" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Password *</label>
+                                <input type="password" name="password" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">User Type *</label>
+                                <select name="user_type" id="user_type" class="form-select" required>
+                                    <option value="">Select Type</option>
+                                    <option value="admin">Admin</option>
+                                    <option value="agency">Agency</option>
+                                    <option value="customer">Customer</option>
+                                    <option value="delivery">Delivery Person</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">First Name</label>
+                                <input type="text" name="first_name" class="form-control">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" name="last_name" class="form-control">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Phone</label>
+                                <input type="text" name="phone" class="form-control">
+                            </div>
+                            
+                            <!-- Agency Specific Fields -->
+                            <div id="agency_fields" style="display: none;">
+                                <div class="col-md-12 mb-3">
+                                    <label class="form-label">Agency Name</label>
+                                    <input type="text" name="agency_name" class="form-control">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">License Number</label>
+                                    <input type="text" name="license_number" class="form-control">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Establishment Year</label>
+                                    <input type="number" name="established_year" class="form-control" value="2024">
+                                </div>
+                                <div class="col-md-12 mb-3">
+                                    <label class="form-label">Address</label>
+                                    <textarea name="address" class="form-control" rows="2"></textarea>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">City</label>
+                                    <input type="text" name="city" class="form-control">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">State</label>
+                                    <input type="text" name="state" class="form-control">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">Pincode</label>
+                                    <input type="text" name="pincode" class="form-control">
+                                </div>
+                            </div>
+                            
+                            <!-- Delivery Person Specific Fields -->
+                            <div id="delivery_fields" style="display: none;">
+                                <div class="col-md-12 mb-3">
+                                    <label class="form-label">Select Agency</label>
+                                    <select name="agency" class="form-select">
+                                        <option value="">Select Agency</option>
+                                        {% for agency in agencies %}
+                                        <option value="{{ agency.id }}">{{ agency.agency_name }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Vehicle Number</label>
+                                    <input type="text" name="vehicle_number" class="form-control">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Vehicle Type</label>
+                                    <select name="vehicle_type" class="form-select">
+                                        <option value="bike">Bike</option>
+                                        <option value="car">Car</option>
+                                        <option value="van">Van</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-12 mb-3">
+                                    <label class="form-label">Address</label>
+                                    <textarea name="address" class="form-control" rows="2"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <button type="submit" class="btn btn-primary">Create User</button>
+                            <a href="{% url 'admin_panel:all_users' %}" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('user_type').addEventListener('change', function() {
+        var agencyFields = document.getElementById('agency_fields');
+        var deliveryFields = document.getElementById('delivery_fields');
+        
+        agencyFields.style.display = 'none';
+        deliveryFields.style.display = 'none';
+        
+        if (this.value === 'agency') {
+            agencyFields.style.display = 'block';
+        } else if (this.value === 'delivery') {
+            deliveryFields.style.display = 'block';
+        }
+    });
+</script>
+{% endblock %}

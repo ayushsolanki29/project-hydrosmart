@@ -1,0 +1,54 @@
+{% extends 'adminpanel/public_base.html' %}
+
+{% block title %}Agency Dashboard | HydroSmart{% endblock %}
+
+{% block content %}
+<section class="section reveal">
+    <div class="section-inner">
+        <span class="tag">Agency Panel</span>
+        <h1 class="section-title">{{ agency.agency_name|default:'Agency Dashboard' }}</h1>
+        <p class="section-sub">Manage deliveries assigned to your agency.</p>
+
+        <div class="dashboard-layout">
+            <div class="card-panel">
+                <h2 style="font-family:'Sora',sans-serif;margin-top:0;">Overview</h2>
+                <p><strong>License:</strong> {{ agency.license_number|default:'—' }}</p>
+                <p><strong>City:</strong> {{ agency.city|default:'—' }}</p>
+                <p><strong>Rating:</strong> {{ agency.rating|default:'0.00' }} ★</p>
+                <p style="margin:0;color:var(--text-soft);">Total Deliveries</p>
+                <p class="stat" style="font-size:2rem;font-weight:700;color:var(--accent-2);">{{ agency.total_deliveries|default:0 }}</p>
+            </div>
+
+            <div class="card-panel">
+                <h2 style="font-family:'Sora',sans-serif;margin-top:0;">Recent Deliveries</h2>
+                {% if deliveries %}
+                <div style="overflow-x:auto;">
+                    <table class="dashboard-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Customer</th>
+                                <th>Qty</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for d in deliveries %}
+                            <tr>
+                                <td>{{ d.delivery_date }}</td>
+                                <td>{{ d.customer.user.username }}</td>
+                                <td>{{ d.bottle_quantity }} × {{ d.bottle_size }}L</td>
+                                <td><span class="status-pill status-{{ d.status }}">{{ d.get_status_display }}</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p style="color:var(--text-soft);text-align:center;padding:32px 0;">No deliveries assigned yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

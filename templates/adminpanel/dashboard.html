@@ -1,0 +1,320 @@
+{% extends 'adminpanel/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <h2 class="m-0" style="font-family: 'Sora', sans-serif; font-weight: 700;">Admin Dashboard</h2>
+        <div class="d-flex gap-2">
+            <a href="{% url 'admin_panel:add_delivery_record' %}" class="btn btn-primary"><i class="fas fa-plus me-1"></i> New Delivery</a>
+            <a href="{% url 'admin_panel:add_customer' %}" class="btn" style="background: rgba(255,255,255,0.1); color: var(--text-main); border: 1px solid var(--panel-border);"><i class="fas fa-user-plus me-1"></i> New Customer</a>
+        </div>
+    </div>
+    
+    <!-- Top Metrics Row -->
+    <div class="row mb-4">
+        <div class="col-md-3 col-sm-6 mb-3 mb-md-0">
+            <div class="stat-card" style="border-left: 4px solid #2fd3c6; padding: 20px;">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted mb-1" style="font-size: 0.9rem; font-weight: 600;">Total Customers</p>
+                        <h3 class="m-0" style="font-family: 'Sora', sans-serif;">{{ total_customers }}</h3>
+                    </div>
+                    <div style="background: rgba(47, 211, 198, 0.15); padding: 12px; border-radius: 12px;">
+                        <i class="fas fa-users" style="font-size: 1.5rem; color: #2fd3c6;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-3 mb-md-0">
+            <div class="stat-card" style="border-left: 4px solid #0db1ff; padding: 20px;">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted mb-1" style="font-size: 0.9rem; font-weight: 600;">Active Agencies</p>
+                        <h3 class="m-0" style="font-family: 'Sora', sans-serif;">{{ total_agencies }}</h3>
+                    </div>
+                    <div style="background: rgba(13, 177, 255, 0.15); padding: 12px; border-radius: 12px;">
+                        <i class="fas fa-building" style="font-size: 1.5rem; color: #0db1ff;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-3 mb-md-0">
+            <div class="stat-card" style="border-left: 4px solid #a35bfa; padding: 20px;">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted mb-1" style="font-size: 0.9rem; font-weight: 600;">Delivery Persons</p>
+                        <h3 class="m-0" style="font-family: 'Sora', sans-serif;">{{ total_delivery_persons }}</h3>
+                    </div>
+                    <div style="background: rgba(163, 91, 250, 0.15); padding: 12px; border-radius: 12px;">
+                        <i class="fas fa-motorcycle" style="font-size: 1.5rem; color: #a35bfa;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-3 mb-md-0">
+            <div class="stat-card" style="border-left: 4px solid #ffb800; padding: 20px;">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted mb-1" style="font-size: 0.9rem; font-weight: 600;">Total Deliveries</p>
+                        <h3 class="m-0" style="font-family: 'Sora', sans-serif;">{{ total_deliveries }}</h3>
+                    </div>
+                    <div style="background: rgba(255, 184, 0, 0.15); padding: 12px; border-radius: 12px;">
+                        <i class="fas fa-truck" style="font-size: 1.5rem; color: #ffb800;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Secondary Metrics Row -->
+    <div class="row mb-4">
+        <div class="col-md-3 col-sm-6 mb-3 mb-md-0">
+            <div class="stat-card" style="border-left: 4px solid #ef476f; padding: 20px;">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted mb-1" style="font-size: 0.9rem; font-weight: 600;">Pending Deliveries</p>
+                        <h3 class="m-0" style="font-family: 'Sora', sans-serif;">{{ pending_deliveries }}</h3>
+                    </div>
+                    <div style="background: rgba(239, 71, 111, 0.15); padding: 12px; border-radius: 12px;">
+                        <i class="fas fa-clock" style="font-size: 1.5rem; color: #ef476f;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-3 mb-md-0">
+            <div class="stat-card" style="border-left: 4px solid #06d6a0; padding: 20px;">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted mb-1" style="font-size: 0.9rem; font-weight: 600;">Today's Deliveries</p>
+                        <h3 class="m-0" style="font-family: 'Sora', sans-serif;">{{ today_deliveries }}</h3>
+                    </div>
+                    <div style="background: rgba(6, 214, 160, 0.15); padding: 12px; border-radius: 12px;">
+                        <i class="fas fa-calendar-day" style="font-size: 1.5rem; color: #06d6a0;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-3 mb-md-0">
+            <div class="stat-card" style="border-left: 4px solid #118ab2; padding: 20px;">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted mb-1" style="font-size: 0.9rem; font-weight: 600;">Total Revenue</p>
+                        <h3 class="m-0" style="font-family: 'Sora', sans-serif;">₹{{ total_revenue|floatformat:2 }}</h3>
+                    </div>
+                    <div style="background: rgba(17, 138, 178, 0.15); padding: 12px; border-radius: 12px;">
+                        <i class="fas fa-rupee-sign" style="font-size: 1.5rem; color: #118ab2;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-3 mb-md-0">
+            <div class="stat-card" style="border-left: 4px solid #ffd166; padding: 20px;">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted mb-1" style="font-size: 0.9rem; font-weight: 600;">Pending Payments</p>
+                        <h3 class="m-0" style="font-family: 'Sora', sans-serif;">₹{{ pending_payments|floatformat:2 }}</h3>
+                    </div>
+                    <div style="background: rgba(255, 209, 102, 0.15); padding: 12px; border-radius: 12px;">
+                        <i class="fas fa-file-invoice-dollar" style="font-size: 1.5rem; color: #ffd166;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="row mb-4">
+        <div class="col-md-8 mb-3 mb-md-0">
+            <div class="table-responsive" style="padding: 24px;">
+                <h4 class="mb-4" style="font-family: 'Sora', sans-serif;">Revenue Overview (Last 7 Days)</h4>
+                <canvas id="revenueChart" height="100"></canvas>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="table-responsive" style="padding: 24px; height: 100%;">
+                <h4 class="mb-4" style="font-family: 'Sora', sans-serif;">Deliveries Trend</h4>
+                <canvas id="deliveriesChart" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tables Row -->
+    <div class="row">
+        <div class="col-md-8 mb-3 mb-md-0">
+            <div class="table-responsive" style="padding: 24px;">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="m-0" style="font-family: 'Sora', sans-serif;">Recent Deliveries</h4>
+                    <a href="{% url 'admin_panel:delivery_history' %}" class="btn btn-sm btn-outline-light" style="border-color: var(--panel-border);">View All</a>
+                </div>
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Delivery ID</th>
+                            <th>Customer</th>
+                            <th>Quantity</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for delivery in recent_deliveries %}
+                        <tr>
+                            <td><span class="text-muted">{{ delivery.delivery_number|truncatechars:12 }}</span></td>
+                            <td>
+                                <strong>{{ delivery.customer.user.get_full_name }}</strong><br>
+                                <small class="text-muted">{{ delivery.customer.user.phone }}</small>
+                            </td>
+                            <td>{{ delivery.bottle_quantity }}x {{ delivery.bottle_size }}L</td>
+                            <td>₹{{ delivery.total_amount }}</td>
+                            <td>
+                                {% if delivery.status == 'delivered' %}
+                                <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 px-2 py-1">Delivered</span>
+                                {% elif delivery.status == 'pending' %}
+                                <span class="badge bg-warning bg-opacity-25 text-warning border border-warning border-opacity-50 px-2 py-1">Pending</span>
+                                {% elif delivery.status == 'in_transit' %}
+                                <span class="badge bg-info bg-opacity-25 text-info border border-info border-opacity-50 px-2 py-1">In Transit</span>
+                                {% else %}
+                                <span class="badge bg-danger bg-opacity-25 text-danger border border-danger border-opacity-50 px-2 py-1">{{ delivery.get_status_display }}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a href="{% url 'admin_panel:update_delivery_status' delivery.id %}" class="btn btn-sm" style="background: rgba(255,255,255,0.05); color: var(--accent);">Update</a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center py-4">No recent deliveries found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="table-responsive" style="padding: 24px;">
+                <h4 class="mb-4" style="font-family: 'Sora', sans-serif;">Top Performing Agencies</h4>
+                <div class="agency-list">
+                    {% for agency in top_agencies %}
+                    <div class="d-flex justify-content-between align-items-center p-3 mb-2 rounded" style="background: rgba(255,255,255,0.03); border: 1px solid var(--panel-border);">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background: rgba(47, 211, 198, 0.2); color: #2fd3c6; font-weight: bold;">
+                                {{ forloop.counter }}
+                            </div>
+                            <div>
+                                <h6 class="m-0" style="color: var(--text-main);">{{ agency.agency_name }}</h6>
+                                <small class="text-muted">{{ agency.city }}</small>
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            <h6 class="m-0" style="color: var(--accent);">{{ agency.delivery_count }}</h6>
+                            <small class="text-muted">deliveries</small>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <p class="text-center text-muted">No agency data available.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Chart Data from Django
+        const labels = {{ chart_labels|safe }};
+        const deliveryData = {{ delivery_data|safe }};
+        const revenueData = {{ revenue_data|safe }};
+        
+        // Default Chart.js settings for dark theme
+        Chart.defaults.color = '#a9b8d6';
+        Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.08)';
+
+        // Revenue Chart (Line)
+        const ctxRev = document.getElementById('revenueChart').getContext('2d');
+        
+        // Gradient for Revenue Chart
+        let gradientRev = ctxRev.createLinearGradient(0, 0, 0, 300);
+        gradientRev.addColorStop(0, 'rgba(47, 211, 198, 0.4)');
+        gradientRev.addColorStop(1, 'rgba(47, 211, 198, 0.0)');
+
+        new Chart(ctxRev, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Revenue (₹)',
+                    data: revenueData,
+                    borderColor: '#2fd3c6',
+                    backgroundColor: gradientRev,
+                    borderWidth: 3,
+                    pointBackgroundColor: '#111c31',
+                    pointBorderColor: '#2fd3c6',
+                    pointBorderWidth: 2,
+                    pointRadius: 4,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: 'rgba(10, 17, 31, 0.9)',
+                        titleColor: '#fff',
+                        bodyColor: '#fff',
+                        borderColor: '#2fd3c6',
+                        borderWidth: 1
+                    }
+                },
+                scales: {
+                    y: { beginAtZero: true, grid: { drawBorder: false } },
+                    x: { grid: { display: false, drawBorder: false } }
+                }
+            }
+        });
+
+        // Deliveries Chart (Bar)
+        const ctxDel = document.getElementById('deliveriesChart').getContext('2d');
+        
+        // Gradient for Deliveries Chart
+        let gradientDel = ctxDel.createLinearGradient(0, 0, 0, 300);
+        gradientDel.addColorStop(0, '#0db1ff');
+        gradientDel.addColorStop(1, 'rgba(13, 177, 255, 0.3)');
+
+        new Chart(ctxDel, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Deliveries',
+                    data: deliveryData,
+                    backgroundColor: gradientDel,
+                    borderRadius: 6,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: 'rgba(10, 17, 31, 0.9)',
+                        titleColor: '#fff',
+                        bodyColor: '#fff',
+                        borderColor: '#0db1ff',
+                        borderWidth: 1
+                    }
+                },
+                scales: {
+                    y: { beginAtZero: true, grid: { drawBorder: false } },
+                    x: { grid: { display: false, drawBorder: false } }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

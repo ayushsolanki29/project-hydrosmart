@@ -1,0 +1,173 @@
+{% extends 'adminpanel/base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Agency Details: {{ agency.agency_name }}</h2>
+        <div>
+            <a href="{% url 'admin_panel:edit_agency' agency.id %}" class="btn btn-warning">
+                <i class="fas fa-edit"></i> Edit
+            </a>
+            <a href="{% url 'admin_panel:all_agencies' %}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Agency Information</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Agency Name:</strong> {{ agency.agency_name }}</p>
+                    <p><strong>Owner:</strong> {{ agency.user.get_full_name }}</p>
+                    <p><strong>Email:</strong> {{ agency.email }}</p>
+                    <p><strong>Phone:</strong> {{ agency.phone }}</p>
+                    <p><strong>License Number:</strong> {{ agency.license_number }}</p>
+                    <p><strong>GST Number:</strong> {{ agency.gst_number|default:"-" }}</p>
+                    <p><strong>Established:</strong> {{ agency.established_year }}</p>
+                    <p><strong>Status:</strong> 
+                        <span class="badge {% if agency.is_active %}bg-success{% else %}bg-danger{% endif %}">
+                            {{ agency.is_active|yesno:"Active,Inactive" }}
+                        </span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Address</h5>
+                </div>
+                <div class="card-body">
+                    <p>{{ agency.address }}</p>
+                    <p>{{ agency.city }}, {{ agency.state }} - {{ agency.pincode }}</p>
+                </div>
+            </div>
+
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h5 class="mb-0">Statistics</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Total Revenue:</strong> ₹{{ total_revenue|floatformat:2 }}</p>
+                    <p><strong>Delivery Persons:</strong> {{ delivery_persons.count }}</p>
+                    <p><strong>Service Areas:</strong> {{ service_areas.count }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Service Areas</h5>
+                </div>
+                <div class="card-body">
+                    {% if service_areas %}
+                    <ul class="list-group">
+                        {% for area in service_areas %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {{ area.area_name }} ({{ area.pincode }})
+                            <span class="badge bg-primary">₹{{ area.delivery_charge }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                    <p class="text-muted">No service areas added</p>
+                    {% endif %}
+                    <a href="{% url 'admin_panel:service_area_management' agency.id %}" class="btn btn-sm btn-primary mt-3">
+                        <i class="fas fa-plus"></i> Manage Service Areas
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Delivery Persons</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Phone</th>
+                                    <th>Vehicle</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for person in delivery_persons %}
+                                <tr>
+                                    <td>{{ person.user.get_full_name }}</td>
+                                    <td>{{ person.phone }}</td>
+                                    <td>{{ person.vehicle_number }}</td>
+                                    <td>
+                                        <span class="badge {% if person.is_available %}bg-success{% else %}bg-secondary{% endif %}">
+                                            {{ person.is_available|yesno:"Available,Busy" }}
+                                        </span>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="4" class="text-center">No delivery persons</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Recent Deliveries</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Customer</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for delivery in recent_deliveries %}
+                                <tr>
+                                    <td>#{{ delivery.id }}</td>
+                                    <td>{{ delivery.customer.user.get_full_name }}</td>
+                                    <td>{{ delivery.delivery_date|date:"Y-m-d" }}</td>
+                                    <td>₹{{ delivery.amount }}</td>
+                                    <td>
+                                        <span class="badge {% if delivery.status == 'delivered' %}bg-success{% else %}bg-warning{% endif %}">
+                                            {{ delivery.status }}
+                                        </span>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="5" class="text-center">No deliveries found</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

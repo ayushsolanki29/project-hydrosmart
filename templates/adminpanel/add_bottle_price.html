@@ -1,0 +1,42 @@
+{% extends 'adminpanel/base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">Add Bottle Size & Price</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label">Bottle Size (in Liters)</label>
+                            <input type="number" name="bottle_size" class="form-control" step="0.1" required>
+                            <small class="text-muted">Example: 1, 2, 5, 10, 20</small>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Price (₹)</label>
+                            <input type="number" name="price" class="form-control" step="0.01" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Deposit Amount (₹)</label>
+                            <input type="number" name="deposit_amount" class="form-control" step="0.01" value="0">
+                            <small class="text-muted">Refundable deposit for the bottle</small>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Product Image</label>
+                            <input type="file" name="image" class="form-control" accept="image/*">
+                        </div>
+                        <div class="mt-3">
+                            <button type="submit" class="btn btn-primary">Add Bottle Price</button>
+                            <a href="{% url 'admin_panel:bottle_price_settings' %}" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

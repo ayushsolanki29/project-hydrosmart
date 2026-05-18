@@ -1,0 +1,198 @@
+{% extends 'adminpanel/public_base.html' %}
+
+{% block title %}HydroSmart | Smart Water Delivery{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-bottom: 0;">
+    <div class="section-inner hero-full">
+        <div class="reveal">
+            <span class="tag">Smart Water For Every Home</span>
+            <h1>Pure Water Delivered To Your Door — Fast, Tracked &amp; Reliable</h1>
+            <p class="lead">
+                HydroSmart connects families and businesses with trusted agencies for bottled water delivery.
+                Transparent pricing, real-time status updates, and secure payments — all in one platform.
+            </p>
+            <div class="hero-actions">
+                <a class="btn btn-primary btn-lg" href="{% url 'user_register' %}"><i class="fas fa-user-plus"></i> Get Started</a>
+                <a class="btn btn-ghost btn-lg" href="{% url 'products' %}"><i class="fas fa-bottle-water"></i> View Plans</a>
+                <a class="btn btn-ghost btn-lg" href="{% url 'order_page' %}"><i class="fas fa-truck"></i> How to Order</a>
+            </div>
+        </div>
+        <div class="hero-visual reveal">
+            <img src="https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=1400&q=80" alt="Water delivery service">
+            <div class="hero-badge">
+                <div><strong>24/7</strong><span>Order Support</span></div>
+                <div><strong>100%</strong><span>Transparent Pricing</span></div>
+                <div><strong>Live</strong><span>Delivery Tracking</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stats-bar">
+    <div class="stats-grid reveal">
+        <div class="stat-item">
+            <h3 data-count="{{ stats.customers }}" data-suffix="+">0</h3>
+            <p>Happy Customers</p>
+        </div>
+        <div class="stat-item">
+            <h3 data-count="{{ stats.agencies }}" data-suffix="+">0</h3>
+            <p>Active Agencies</p>
+        </div>
+        <div class="stat-item">
+            <h3 data-count="{{ stats.deliveries }}" data-suffix="+">0</h3>
+            <p>Deliveries Completed</p>
+        </div>
+        <div class="stat-item">
+            <h3 data-count="{{ stats.products }}">0</h3>
+            <p>Bottle Plans Available</p>
+        </div>
+    </div>
+</section>
+
+<section class="section reveal">
+    <div class="section-inner">
+        <span class="tag">Our Services</span>
+        <h2 class="section-title">Everything You Need For Hassle-Free Hydration</h2>
+        <p class="section-sub">From signup to doorstep delivery — HydroSmart handles the full water supply chain with modern tools.</p>
+        <div class="services-grid">
+            <article class="service-card">
+                <img src="https://images.unsplash.com/photo-1584824486509-112e4181ff6b?auto=format&fit=crop&w=600&q=80" alt="Online ordering">
+                <div class="body">
+                    <h3><i class="fas fa-mobile-screen"></i> Online Ordering</h3>
+                    <p>Browse bottle plans, compare prices, and place orders in minutes from any device.</p>
+                </div>
+            </article>
+            <article class="service-card">
+                <img src="https://images.unsplash.com/photo-1580674285054-bed31e145f59?auto=format&fit=crop&w=600&q=80" alt="Quality purification">
+                <div class="body">
+                    <h3><i class="fas fa-shield-halved"></i> Quality Assurance</h3>
+                    <p>Multi-stage RO/UV purification with strict quality checks on every batch.</p>
+                </div>
+            </article>
+            <article class="service-card">
+                <img src="https://images.unsplash.com/photo-1616400619175-5beda3a17896?auto=format&fit=crop&w=600&q=80" alt="Fast delivery">
+                <div class="body">
+                    <h3><i class="fas fa-truck-fast"></i> Express Delivery</h3>
+                    <p>Trusted delivery partners with live status updates from dispatch to your door.</p>
+                </div>
+            </article>
+            <article class="service-card">
+                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80" alt="Secure payments">
+                <div class="body">
+                    <h3><i class="fas fa-credit-card"></i> Secure Payments</h3>
+                    <p>Multiple payment options with clear invoices and payment history in your dashboard.</p>
+                </div>
+            </article>
+            <article class="service-card">
+                <img src="https://images.unsplash.com/photo-1516387938699-a93567ec168e?auto=format&fit=crop&w=600&q=80" alt="Customer support">
+                <div class="body">
+                    <h3><i class="fas fa-headset"></i> Dedicated Support</h3>
+                    <p>24/7 customer support for orders, complaints, and partnership inquiries.</p>
+                </div>
+            </article>
+            <article class="service-card">
+                <img src="https://images.unsplash.com/photo-1585246733230-0588ce9287c8?auto=format&fit=crop&w=600&q=80" alt="Agency network">
+                <div class="body">
+                    <h3><i class="fas fa-building"></i> Agency Network</h3>
+                    <p>Verified local agencies with performance tracking and service area management.</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="background: var(--surface-soft);">
+    <div class="section-inner reveal">
+        <span class="tag">How It Works</span>
+        <h2 class="section-title" style="text-align: center;">Three Simple Steps</h2>
+        <p class="section-sub center">Get pure water at your doorstep without the hassle.</p>
+        <div class="steps-grid">
+            <div class="step-card">
+                <img src="https://images.unsplash.com/photo-1584824486509-112e4181ff6b?auto=format&fit=crop&w=500&q=80" alt="Order online">
+                <h3>1. Order Online</h3>
+                <p>Choose your bottle size and plan. Register when you're ready to checkout.</p>
+            </div>
+            <div class="step-card">
+                <img src="https://images.unsplash.com/photo-1580674285054-bed31e145f59?auto=format&fit=crop&w=500&q=80" alt="Quality check">
+                <h3>2. Quality Check</h3>
+                <p>Every bottle passes purification and safety checks before dispatch.</p>
+            </div>
+            <div class="step-card">
+                <img src="https://images.unsplash.com/photo-1616400619175-5beda3a17896?auto=format&fit=crop&w=500&q=80" alt="Delivery">
+                <h3>3. Fast Delivery</h3>
+                <p>Track your order in real time until it arrives safely at your address.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section reveal">
+    <div class="section-inner">
+        <span class="tag">Popular Plans</span>
+        <h2 class="section-title">Bottle Plans &amp; Pricing</h2>
+        <p class="section-sub">Browse products without login. Register only when you're ready to order.</p>
+        <div class="plan-grid">
+            {% for bottle in bottle_prices %}
+            <a href="{% url 'product_details' bottle.id %}" class="plan-card">
+                {% if bottle.image %}
+                <img src="{{ bottle.image.url }}" alt="{{ bottle.bottle_size }}L Bottle" class="plan-image">
+                {% else %}
+                <div class="plan-image" style="display:flex;align-items:center;justify-content:center;font-size:3rem;">💧</div>
+                {% endif %}
+                <p class="plan-title">{{ bottle.bottle_size }}L Bottle</p>
+                <p class="plan-price">Rs. {{ bottle.price }}</p>
+                <p class="plan-meta">Deposit: Rs. {{ bottle.deposit_amount }}</p>
+            </a>
+            {% empty %}
+            <div class="plan-card">
+                <p class="plan-title">Plans Updating Soon</p>
+                <p class="plan-meta">Check back shortly for new bottle pricing.</p>
+            </div>
+            {% endfor %}
+        </div>
+        <p style="text-align:center;margin-top:24px;">
+            <a href="{% url 'products' %}" class="btn btn-primary">View All Products</a>
+        </p>
+    </div>
+</section>
+
+<section class="section" style="background: var(--surface-soft);">
+    <div class="section-inner reveal">
+        <span class="tag">Testimonials</span>
+        <h2 class="section-title" style="text-align: center;">Trusted By Families &amp; Offices</h2>
+        <div class="testimonials">
+            <div class="testimonial">
+                <div class="stars">★★★★★</div>
+                <p>"Reliable daily delivery for our office. The dashboard makes reordering effortless."</p>
+                <div class="author">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="Customer">
+                    <div><strong>Rahul Sharma</strong><br><span style="color:var(--text-soft);font-size:0.9rem;">Corporate Client</span></div>
+                </div>
+            </div>
+            <div class="testimonial">
+                <div class="stars">★★★★★</div>
+                <p>"Transparent pricing and fast support. We switched to HydroSmart and never looked back."</p>
+                <div class="author">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Customer">
+                    <div><strong>Priya Patel</strong><br><span style="color:var(--text-soft);font-size:0.9rem;">Home Customer</span></div>
+                </div>
+            </div>
+            <div class="testimonial">
+                <div class="stars">★★★★★</div>
+                <p>"As an agency partner, the admin panel helps us manage deliveries and payments efficiently."</p>
+                <div class="author">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=100&q=80" alt="Agency partner">
+                    <div><strong>James Wilson</strong><br><span style="color:var(--text-soft);font-size:0.9rem;">Agency Partner</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-band reveal">
+    <h2>Ready For Pure Water On Demand?</h2>
+    <p>Join HydroSmart today and experience modern water delivery with full tracking and support.</p>
+    <a href="{% url 'user_register' %}" class="btn btn-ghost btn-lg">Create Free Account</a>
+</section>
+{% endblock %}

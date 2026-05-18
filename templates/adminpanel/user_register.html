@@ -1,0 +1,46 @@
+{% extends 'adminpanel/public_base.html' %}
+
+{% block title %}Register | HydroSmart{% endblock %}
+
+{% block extra_css %}
+<style>
+    .register-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .register-grid .full { grid-column: 1 / -1; }
+    @media (max-width: 600px) { .register-grid { grid-template-columns: 1fr; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="auth-split">
+    <div class="auth-visual">
+        <img src="https://images.unsplash.com/photo-1548839140-29a749e1bc4e?auto=format&fit=crop&w=1200&q=80" alt="Register">
+    </div>
+    <div class="auth-form-wrap">
+        <form method="post" class="card-panel" style="width:min(520px,100%);">
+            {% csrf_token %}
+            <span class="tag">New Customer</span>
+            <h1 class="section-title" style="font-size:1.8rem;">Create Account</h1>
+            <p class="section-sub" style="margin-bottom:20px;">Register to place orders and track deliveries.</p>
+
+            <div class="register-grid">
+                <div class="form-group"><label for="first_name">First Name</label><input id="first_name" name="first_name" type="text" required></div>
+                <div class="form-group"><label for="last_name">Last Name</label><input id="last_name" name="last_name" type="text"></div>
+                <div class="form-group"><label for="username">Username</label><input id="username" name="username" type="text" required></div>
+                <div class="form-group"><label for="email">Email</label><input id="email" name="email" type="email" required></div>
+                <div class="form-group"><label for="phone">Phone</label><input id="phone" name="phone" type="text" required></div>
+                <div class="form-group"><label for="pincode">Pincode</label><input id="pincode" name="pincode" type="text" required></div>
+                <div class="form-group"><label for="city">City</label><input id="city" name="city" type="text" required></div>
+                <div class="form-group"><label for="state">State</label><input id="state" name="state" type="text" required></div>
+                <div class="form-group full"><label for="address">Address</label><input id="address" name="address" type="text" required></div>
+                <div class="form-group"><label for="password">Password</label><input id="password" name="password" type="password" required></div>
+                <div class="form-group"><label for="confirm_password">Confirm Password</label><input id="confirm_password" name="confirm_password" type="password" required></div>
+            </div>
+
+            <button class="btn btn-primary" type="submit" style="width:100%;margin-top:8px;">Register Now</button>
+            <p style="text-align:center;margin-top:14px;color:var(--text-soft);">
+                Already have an account? <a href="{% url 'user_login' %}">Login</a>
+            </p>
+        </form>
+    </div>
+</section>
+{% endblock %}

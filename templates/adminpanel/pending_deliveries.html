@@ -1,0 +1,54 @@
+{% extends 'adminpanel/base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Pending Deliveries</h2>
+        <span class="badge bg-warning fs-6">{{ deliveries.count }} Pending</span>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Agency</th>
+                    <th>Delivery Date</th>
+                    <th>Bottles</th>
+                    <th>Amount</th>
+                    <th>Address</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for delivery in deliveries %}
+                <tr>
+                    <td>#{{ delivery.id }}</td>
+                    <td>{{ delivery.customer.user.get_full_name }}<br>
+                        <small class="text-muted">{{ delivery.customer.user.phone }}</small>
+                    </td>
+                    <td>{{ delivery.agency.agency_name|default:"-" }}</td>
+                    <td>{{ delivery.delivery_date|date:"Y-m-d" }}</td>
+                    <td>{{ delivery.bottle_quantity }} bottles</td>
+                    <td>₹{{ delivery.amount }}</td>
+                    <td>{{ delivery.delivery_address|default:delivery.customer.address|truncatechars:30 }}</td>
+                    <td>
+                        <a href="{% url 'admin_panel:update_delivery_status' delivery.id %}" class="btn btn-sm btn-primary">
+                            <i class="fas fa-truck"></i> Assign/Update
+                        </a>
+                     </td>
+                 </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="text-center py-4">
+                        <i class="fas fa-check-circle text-success fa-2x mb-2 d-block"></i>
+                        No pending deliveries! All caught up.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'adminpanel/public_base.html' %}
+
+{% block title %}{{ bottle.bottle_size }}L Bottle | HydroSmart{% endblock %}
+
+{% block content %}
+<section class="section reveal">
+    <div class="section-inner two-col card-panel">
+        <div>
+            {% if bottle.image %}
+            <img src="{{ bottle.image.url }}" alt="{{ bottle.bottle_size }}L Bottle" style="width:100%;max-height:420px;object-fit:contain;border-radius:16px;background:var(--surface-soft);padding:20px;border:1px solid var(--border);">
+            {% else %}
+            <div style="width:100%;height:320px;display:flex;align-items:center;justify-content:center;font-size:5rem;background:var(--surface-soft);border-radius:16px;border:1px solid var(--border);">💧</div>
+            {% endif %}
+        </div>
+        <div>
+            <span class="tag">Product Details</span>
+            <h1 class="section-title" style="margin-bottom:8px;">{{ bottle.bottle_size }}L Water Bottle</h1>
+            <p style="font-size:2rem;font-weight:700;color:var(--accent-2);margin:16px 0;">Rs. {{ bottle.price }}</p>
+            <p style="color:var(--text-soft);line-height:1.7;">Deposit: <strong>Rs. {{ bottle.deposit_amount }}</strong></p>
+            <p style="color:var(--text-soft);line-height:1.7;margin:20px 0;">
+                Crisp, clean water delivered to your doorstep. Every bottle undergoes rigorous purification
+                for the highest safety and taste standards for your family or office.
+            </p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0;">
+                <div style="background:var(--surface-soft);padding:14px;border-radius:12px;border:1px solid var(--border);"><strong>🌿 100% Pure</strong><br><span style="font-size:0.9rem;color:var(--text-soft);">RO UV Purified</span></div>
+                <div style="background:var(--surface-soft);padding:14px;border-radius:12px;border:1px solid var(--border);"><strong>⚡ Fast Delivery</strong><br><span style="font-size:0.9rem;color:var(--text-soft);">Same-day dispatch</span></div>
+                <div style="background:var(--surface-soft);padding:14px;border-radius:12px;border:1px solid var(--border);"><strong>♻️ Eco-Friendly</strong><br><span style="font-size:0.9rem;color:var(--text-soft);">Reusable bottles</span></div>
+                <div style="background:var(--surface-soft);padding:14px;border-radius:12px;border:1px solid var(--border);"><strong>🛡️ Safe & Sealed</strong><br><span style="font-size:0.9rem;color:var(--text-soft);">Tamper-proof</span></div>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;">
+                {% if user.is_authenticated and user.user_type == 'customer' %}
+                <a href="{% url 'payment_page' bottle.id %}" class="btn btn-primary btn-lg" style="flex:1;">Buy Now</a>
+                {% else %}
+                <a href="{% url 'user_login' %}?next={% url 'payment_page' bottle.id %}" class="btn btn-primary btn-lg" style="flex:1;">Login to Buy</a>
+                {% endif %}
+                <a href="{% url 'products' %}" class="btn btn-ghost">Back to Products</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

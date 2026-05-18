@@ -1,0 +1,74 @@
+{% extends 'adminpanel/base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">Add Service Area for {{ agency.agency_name }}</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label">Area Name</label>
+                            <input type="text" name="area_name" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Pincode</label>
+                            <input type="text" name="pincode" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Delivery Charge (₹)</label>
+                            <input type="number" name="delivery_charge" class="form-control" step="0.01" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Service Area</button>
+                        <a href="{% url 'admin_panel:agency_details' agency.id %}" class="btn btn-secondary">Back</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">Existing Service Areas</h4>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Area Name</th>
+                                    <th>Pincode</th>
+                                    <th>Delivery Charge</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for area in service_areas %}
+                                <tr>
+                                    <td>{{ area.area_name }}</td>
+                                    <td>{{ area.pincode }}</td>
+                                    <td>₹{{ area.delivery_charge }}</td>
+                                    <td>
+                                        <a href="{% url 'admin_panel:delete_service_area' area.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="4" class="text-center">No service areas added</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
